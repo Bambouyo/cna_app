@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+atelier_archives.db
+venv/
