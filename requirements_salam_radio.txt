@@ -1,0 +1,4 @@
+pygame>=2.5.0
+Pillow>=10.0.0
+# Optional, gives accurate track durations instead of a bitrate estimate:
+mutagen>=1.47.0

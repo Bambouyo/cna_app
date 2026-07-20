@@ -1,0 +1,5 @@
+.env
+salam_config.json
+salam_studio.log
+__pycache__/
+*.pyc
