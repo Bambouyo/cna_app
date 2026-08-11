@@ -1,0 +1,145 @@
+/* SNTPT Formation Syndicale — styles front-end (inspiration Udemy) */
+
+.sntpt-catalogue,
+.sntpt-formation-detail,
+.sntpt-lecon,
+.sntpt-mon-espace,
+.sntpt-certificat {
+	--sntpt-primaire: #5b2a86;
+	--sntpt-primaire-fonce: #3d1c5c;
+	--sntpt-texte: #1c1d1f;
+	--sntpt-gris: #6a6f73;
+	--sntpt-bordure: #d1d7dc;
+	--sntpt-fond: #f7f9fa;
+	color: var(--sntpt-texte);
+	font-size: 16px;
+	line-height: 1.5;
+}
+
+.sntpt-btn {
+	display: inline-block;
+	padding: 12px 24px;
+	border-radius: 4px;
+	border: 2px solid var(--sntpt-primaire);
+	background: var(--sntpt-primaire);
+	color: #fff;
+	font-weight: 700;
+	cursor: pointer;
+	text-decoration: none;
+	text-align: center;
+	transition: background .15s ease, color .15s ease;
+}
+.sntpt-btn:hover { background: var(--sntpt-primaire-fonce); border-color: var(--sntpt-primaire-fonce); color: #fff; }
+.sntpt-btn--secondaire { background: #fff; color: var(--sntpt-primaire); }
+.sntpt-btn--secondaire:hover { background: var(--sntpt-fond); color: var(--sntpt-primaire-fonce); }
+.sntpt-btn[disabled] { opacity: .6; cursor: not-allowed; }
+
+.sntpt-catalogue__filtres {
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+	margin-bottom: 24px;
+}
+.sntpt-catalogue__filtres input[type="search"],
+.sntpt-catalogue__filtres select {
+	padding: 10px 12px;
+	border: 1px solid var(--sntpt-bordure);
+	border-radius: 4px;
+	flex: 1;
+	min-width: 180px;
+}
+
+.sntpt-grille-formations {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 24px;
+}
+
+.sntpt-carte-formation {
+	display: flex;
+	flex-direction: column;
+	border: 1px solid var(--sntpt-bordure);
+	border-radius: 6px;
+	overflow: hidden;
+	text-decoration: none;
+	color: var(--sntpt-texte);
+	background: #fff;
+	transition: box-shadow .15s ease, transform .15s ease;
+}
+.sntpt-carte-formation:hover { box-shadow: 0 4px 14px rgba(0,0,0,.12); transform: translateY(-2px); color: var(--sntpt-texte); }
+.sntpt-carte-formation__image { aspect-ratio: 16/9; background: var(--sntpt-fond); overflow: hidden; }
+.sntpt-carte-formation__image img { width: 100%; height: 100%; object-fit: cover; display:block; }
+.sntpt-carte-formation__image-placeholder { display:flex; align-items:center; justify-content:center; height:100%; color: var(--sntpt-gris); font-size: 40px; }
+.sntpt-carte-formation__contenu { padding: 16px; display:flex; flex-direction:column; gap:8px; flex:1; }
+.sntpt-carte-formation__contenu h3 { margin: 0; font-size: 18px; }
+.sntpt-carte-formation__excerpt { color: var(--sntpt-gris); font-size: 14px; margin: 0; }
+.sntpt-carte-formation__meta { display:flex; gap:12px; flex-wrap:wrap; font-size: 13px; color: var(--sntpt-gris); }
+
+.sntpt-badge {
+	display: inline-block;
+	padding: 2px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 700;
+	width: fit-content;
+}
+.sntpt-badge--niveau { background: #eceb98; color: #3d3c0a; }
+.sntpt-badge--gratuit { background: #d1f2d9; color: #0d5c26; }
+
+.sntpt-aucun-resultat { padding: 40px 0; text-align: center; color: var(--sntpt-gris); }
+
+.sntpt-formation-detail__meta { display:flex; gap:16px; flex-wrap:wrap; margin-bottom: 16px; align-items:center; }
+.sntpt-formation-detail__inscription { background: var(--sntpt-fond); border: 1px solid var(--sntpt-bordure); border-radius: 6px; padding: 20px; margin-bottom: 24px; }
+.sntpt-formation-detail__objectifs ul { list-style: none; padding: 0; display:grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 8px; }
+.sntpt-formation-detail__objectifs li { background: var(--sntpt-fond); padding: 10px 14px; border-radius: 4px; }
+
+.sntpt-liste-lecons { list-style: none; padding: 0; margin: 0; border: 1px solid var(--sntpt-bordure); border-radius: 6px; overflow: hidden; }
+.sntpt-liste-lecons__item { display:flex; align-items:center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--sntpt-bordure); }
+.sntpt-liste-lecons__item:last-child { border-bottom: none; }
+.sntpt-liste-lecons__item--termine { background: #f4fbf6; }
+.sntpt-liste-lecons__item a { flex: 1; color: var(--sntpt-texte); text-decoration: none; }
+.sntpt-liste-lecons__item a:hover { color: var(--sntpt-primaire); }
+.sntpt-liste-lecons__verrou { flex: 1; color: var(--sntpt-gris); }
+.sntpt-liste-lecons__duree { color: var(--sntpt-gris); font-size: 13px; }
+.sntpt-check { color: #0d5c26; font-weight: 700; margin-left: 6px; }
+
+.sntpt-barre-progression { background: var(--sntpt-bordure); border-radius: 999px; height: 10px; overflow: hidden; margin: 8px 0; }
+.sntpt-barre-progression__remplissage { background: var(--sntpt-primaire); height: 100%; transition: width .3s ease; }
+
+.sntpt-alerte { background: #fff3cd; border: 1px solid #ffe69c; color: #664d03; padding: 14px 18px; border-radius: 6px; }
+
+.sntpt-lecon__fil { margin-bottom: 12px; }
+.sntpt-lecon__fil a { color: var(--sntpt-primaire); text-decoration: none; }
+.sntpt-lecon__video { position: relative; width: 100%; aspect-ratio: 16/9; background: #000; margin-bottom: 20px; }
+.sntpt-lecon__video iframe, .sntpt-lecon__video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.sntpt-lecon__contenu { margin-bottom: 20px; }
+.sntpt-lecon__navigation { display:flex; justify-content: space-between; margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--sntpt-bordure); }
+.sntpt-lecon__navigation a { color: var(--sntpt-primaire); text-decoration: none; font-weight: 600; }
+
+.sntpt-quiz { margin-top: 20px; }
+.sntpt-quiz__question { border: 1px solid var(--sntpt-bordure); border-radius: 6px; padding: 14px 18px; margin-bottom: 14px; }
+.sntpt-quiz__option { display: block; padding: 6px 0; cursor: pointer; }
+.sntpt-quiz__resultat { margin-top: 16px; font-weight: 600; }
+
+.sntpt-mon-espace__numero { color: var(--sntpt-gris); }
+
+.sntpt-certificat { display:flex; flex-direction:column; align-items:center; gap: 24px; padding: 20px 0; }
+.sntpt-certificat__cadre {
+	width: 100%;
+	max-width: 800px;
+	border: 10px double var(--sntpt-primaire);
+	padding: 50px;
+	text-align: center;
+	background: #fffdf7;
+}
+.sntpt-certificat__syndicat { text-transform: uppercase; letter-spacing: 2px; color: var(--sntpt-gris); }
+.sntpt-certificat__titre { font-size: 32px; color: var(--sntpt-primaire); margin: 10px 0 24px; }
+.sntpt-certificat__texte { font-size: 18px; line-height: 1.7; }
+.sntpt-certificat__numero { color: var(--sntpt-gris); font-size: 13px; margin-top: 24px; }
+
+@media print {
+	body * { visibility: hidden; }
+	.sntpt-certificat__cadre, .sntpt-certificat__cadre * { visibility: visible; }
+	.sntpt-certificat__cadre { position: absolute; top: 0; left: 0; border-width: 6px; }
+	.sntpt-certificat__imprimer { display: none; }
+}

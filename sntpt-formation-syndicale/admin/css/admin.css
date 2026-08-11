@@ -1,0 +1,17 @@
+/* SNTPT Formation Syndicale — styles admin */
+
+.sntpt-admin .form-table th { width: 240px; }
+
+#sntpt-quiz-builder { margin-bottom: 10px; }
+.sntpt-qb-question {
+	border: 1px solid #dcdcde;
+	background: #fff;
+	padding: 12px 16px;
+	margin-bottom: 12px;
+	border-radius: 4px;
+}
+.sntpt-qb-question h4 { margin-top: 0; display:flex; justify-content: space-between; align-items:center; }
+.sntpt-qb-question input[type="text"] { width: 100%; margin-bottom: 8px; }
+.sntpt-qb-option { display:flex; align-items:center; gap: 8px; margin-bottom: 6px; }
+.sntpt-qb-option input[type="text"] { flex: 1; margin-bottom: 0; }
+.sntpt-qb-remove { color: #b32d2e; cursor: pointer; text-decoration: none; }
